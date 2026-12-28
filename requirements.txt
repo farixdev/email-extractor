@@ -1,0 +1,4 @@
+beautifulsoup4>=4.12
+dnspython>=2.6
+PySide6-Essentials>=6.6
+requests>=2.31

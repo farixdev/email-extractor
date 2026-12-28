@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-extractor"
+dynamic = ["version"]
+description = "Find publicly listed contact emails on websites. Desktop app and command line."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "farisdev" }]
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "dnspython>=2.6",
+    "PySide6-Essentials>=6.6",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyinstaller", "pillow"]
+
+[project.urls]
+Homepage = "https://github.com/farixdev/email-extractor"
+
+[project.scripts]
+email-extractor = "email_extractor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["email_extractor*"]
+
+[tool.setuptools.package-data]
+email_extractor = ["tlds.txt", "assets/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "email_extractor.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

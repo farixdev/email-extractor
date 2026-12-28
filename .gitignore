@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+release/
+# Results contain personal data. Keep them out of git.
+/emails.csv
+/emails.json
+/websites-with-emails.csv
